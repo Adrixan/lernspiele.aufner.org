@@ -155,6 +155,43 @@ describe('deploy script', () => {
         assert.match(result.stdout, /3 archive\(s\), nothing to delete/);
     });
 
+    test('pruning works without process substitution or external sort (chrooted host)', () => {
+        // The aufner.org shell is chrooted without /dev/fd (release 20261128233218): `<(...)` fails there.
+        const fn = pruneBackupsFunction('20261128120000-4242');
+        assert.doesNotMatch(fn, /[<>]\(/, 'no process substitution');
+        assert.doesNotMatch(fn, /\bsort\b/, 'no external sort');
+        const current = '20261128120000-4242';
+        // Created in shuffled order so that directory and glob order differ from the expected result.
+        const home = makeHome({ backups: [OLD[3], current, OLD[0], OLD[4], OLD[2], OLD[1]] });
+        const bin = join(home, 'bin');
+        mkdirSync(bin);
+        symlinkSync(spawnSync('bash', ['-c', 'command -v rm'], { encoding: 'utf8' }).stdout.trim(), join(bin, 'rm'));
+        const bash = spawnSync('bash', ['-c', 'command -v bash'], { encoding: 'utf8' }).stdout.trim();
+        const result = spawnSync(bash, ['-s'], {
+            input: `set -euo pipefail\nHOME_DIR="$HOME"\n${fn}\nprune_backups`,
+            env: { PATH: bin, HOME: home },
+            encoding: 'utf8',
+        });
+        assert.equal(result.status, 0, result.stderr);
+        assert.deepEqual(backupsIn(home), [OLD[3], OLD[4], current].map(backupName).sort());
+    });
+
+    test('a failing delete stops pruning with an error', () => {
+        const current = '20261128120000-4242';
+        const home = makeHome({ backups: [...OLD, current] });
+        const bin = join(home, 'bin');
+        mkdirSync(bin);
+        write(join(bin, 'rm'), '#!/bin/sh\nexit 1\n');
+        spawnSync('chmod', ['+x', join(bin, 'rm')]);
+        const result = spawnSync('bash', ['-s'], {
+            input: `set -euo pipefail\nHOME_DIR="$HOME"\n${pruneBackupsFunction(current)}\nprune_backups || { echo failed >&2; exit 3; }`,
+            env: { PATH: `${bin}:${process.env.PATH}`, HOME: home },
+            encoding: 'utf8',
+        });
+        assert.equal(result.status, 3);
+        assert.deepEqual(backupsIn(home), [...OLD, current].map(backupName).sort());
+    });
+
     test('pruning refuses to run without the current backup', () => {
         const home = makeHome({ backups: OLD });
         const result = runBash(home, `HOME_DIR="$HOME"\n${pruneBackupsFunction('20261128120000-4242')}\nprune_backups`);
