@@ -176,3 +176,7 @@ location ^~ /teens/knots-of-alderwick/ {
 - GET checks with a desktop user agent: `/teens/knots-of-alderwick/` and `index.html` return 200, nginx, HSTS, but no CSP header. `.htaccess` returns 403. The landing page, sudoku, venomous-snake and the cast-game redirect have no CSP header. `frame-test.cjs`: the knots iframe still loads, and so does sudoku. The Plesk directive is therefore not in place.
 - Handed to `Code: knots-of-alderwick` (started with `--brief`): its open source and accessibility review, then it shows Peter the directive (checked against its current policy), corrects its note "Apache mod_headers", and messages this session once Peter has pasted it.
 - Next step here: on that message, re-run the GET checks (game, an asset, `.htaccess` 403, no CSP on other pages) and `frame-test.cjs` (knots blocked, sudoku loads).
+
+## 2026-11-29 Cast-Game repository deleted (request from the Code session, Peter's order)
+- Removed the dead `git clone ... Adrixan/Cast-Game.git` line from `.github/workflows/release.yml` (it would fail under `set -euo pipefail` once the repo is gone; nothing else changed in the workflow, per D29 A), and `docs/RELEASE.md` now says the repo was deleted on 2026-11-29. The `teens/cast-game` redirect in `release-manifest.json` stays. No release needed.
+- Observation (not acted on, workflow is unused by D29 A): the workflow clone list also lacks knots-of-alderwick and buchstabenfaehrte, so it would need updating before automatic releases are ever enabled.
