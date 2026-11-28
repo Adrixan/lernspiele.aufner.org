@@ -1,6 +1,6 @@
 # Session handoff: lernspiele.aufner.org
 
-Last updated: 2026-11-28
+Last updated: 2026-11-29
 
 ## Done
 - Existing one-command release pipeline: `npm run release` fetches latest default-branch commits into disposable worktrees, runs checks/builds, assembles and validates games, backs up, deploys, and verifies SHA-256 checksums. Dry-run: `npm run release:dry-run`; local build without deploy: `npm run release:build`.
@@ -170,3 +170,9 @@ location ^~ /teens/knots-of-alderwick/ {
 - Tests: `npm test` (`node --test`, 8 tests) runs the generated script with bash in a temporary home: verified deploy prunes to 3 and leaves old-format names, symlinks and other files alone; failed checksum rolls back and deletes nothing; current kept under clock skew; nothing deleted at 3 or fewer; refusal without the current archive; unsafe inputs rejected. `npm run release:dry-run` passes.
 - Not released (brief: the next normal release exercises it; the shipped site is unchanged). Expect that release to log "Pruned old backup lernspiele-backup-20261115182541-...", leaving 20261115185359, 20261115190801 and the new one.
 - Unchanged: Needs Peter = Plesk nginx directive for the knots CSP.
+
+## 2026-11-29 knots CSP live check: directive not active
+- Peter: "Proceed with the checks for knots of alderwick and have its session display the nginx directives when done".
+- GET checks with a desktop user agent: `/teens/knots-of-alderwick/` and `index.html` return 200, nginx, HSTS, but no CSP header. `.htaccess` returns 403. The landing page, sudoku, venomous-snake and the cast-game redirect have no CSP header. `frame-test.cjs`: the knots iframe still loads, and so does sudoku. The Plesk directive is therefore not in place.
+- Handed to `Code: knots-of-alderwick` (started with `--brief`): its open source and accessibility review, then it shows Peter the directive (checked against its current policy), corrects its note "Apache mod_headers", and messages this session once Peter has pasted it.
+- Next step here: on that message, re-run the GET checks (game, an asset, `.htaccess` 403, no CSP on other pages) and `frame-test.cjs` (knots blocked, sudoku loads).
