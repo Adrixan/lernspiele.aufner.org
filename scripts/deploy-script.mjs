@@ -25,11 +25,15 @@ function assertSafe(value, label, pattern = SAFE_PATH) {
 export function pruneBackupsFunction(releaseId, keep = BACKUP_KEEP) {
     assertSafe(releaseId, 'release id', RELEASE_ID);
     if (!Number.isInteger(keep) || keep < 1) throw new Error(`Backup retention must be a positive integer, got ${keep}.`);
+    // Pure bash on purpose: the chrooted Plesk shell has no /dev/fd, so process substitution fails
+    // there (release 20261128233218, no deletion), and the function runs in a `||` context where
+    // set -e is off, so every step that can fail returns explicitly before anything is deleted.
     return `prune_backups() {
+  local LC_ALL=C
   local keep=${keep}
   local current="${backupName(releaseId)}"
-  local -a names=()
-  local path name index
+  local -a sorted=() doomed=()
+  local path name index count=0
   if [ ! -f "$HOME_DIR/$current" ] || [ -L "$HOME_DIR/$current" ]; then
     echo "Backup pruning skipped: current backup $current is missing." >&2
     return 1
@@ -38,17 +42,27 @@ export function pruneBackupsFunction(releaseId, keep = BACKUP_KEEP) {
     name="\${path##*/}"
     [[ "$name" =~ ^lernspiele-backup-[0-9]{14}-[0-9]+\\.tar\\.gz$ ]] || continue
     [ -f "$path" ] && [ ! -L "$path" ] || continue
-    names+=("$name")
+    index=\${#sorted[@]}
+    while [ "$index" -gt 0 ] && [[ "\${sorted[index-1]}" < "$name" ]]; do
+      sorted[index]="\${sorted[index-1]}"
+      index=$((index - 1))
+    done
+    sorted[index]="$name"
+    count=$((count + 1))
   done
-  [ "\${#names[@]}" -gt "$keep" ] || { echo "Backup pruning: \${#names[@]} archive(s), nothing to delete."; return 0; }
-  mapfile -t names < <(printf '%s\\n' "\${names[@]}" | LC_ALL=C sort -r)
-  for ((index = keep; index < \${#names[@]}; index++)); do
-    name="\${names[index]}"
-    [ "$name" = "$current" ] && continue
-    rm -f -- "$HOME_DIR/$name" || return 1
-    echo "Pruned old backup $name"
+  [ "\${#sorted[@]}" -eq "$count" ] || { echo "Backup pruning aborted: inconsistent archive list." >&2; return 1; }
+  [ "$count" -gt "$keep" ] || { echo "Backup pruning: $count archive(s), nothing to delete."; return 0; }
+  for ((index = 1; index < count; index++)); do
+    [[ "\${sorted[index-1]}" > "\${sorted[index]}" ]] || { echo "Backup pruning aborted: archive list not sorted." >&2; return 1; }
   done
-  echo "Backup pruning: kept the newest $keep archive(s), including $current."
+  for ((index = keep; index < count; index++)); do
+    [ "\${sorted[index]}" = "$current" ] || doomed+=("\${sorted[index]}")
+  done
+  for ((index = 0; index < \${#doomed[@]}; index++)); do
+    rm -f -- "$HOME_DIR/\${doomed[index]}" || return 1
+    echo "Pruned old backup \${doomed[index]}"
+  done
+  echo "Backup pruning: kept the newest $keep archive(s) and $current."
 }`;
 }
 
