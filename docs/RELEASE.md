@@ -6,9 +6,12 @@ The release manifest (`release-manifest.json`) is the authoritative inventory of
 
 Run `npm run release` from this repository. It fetches each source repository's current GitHub default branch, builds in disposable Git worktrees (leaving adjacent checkouts untouched), runs checks and dependency audits, assembles the site, checks every manifest game entry point and bundled HTML/JS/CSS/JSON for Google Fonts references, creates a server-side backup, deploys, and verifies SHA-256 checksums and live game URLs.
 
+Rollback archives: each deploy writes `~/lernspiele-backup-<release-id>.tar.gz` (the docroot before the deploy) into the hosting home. Once `sha256sum -c` has passed on the server, the deploy keeps the newest 3 archives by name (the release id starts with a UTC timestamp) and deletes older ones; the current release's archive is never deleted, and nothing is pruned when that archive is missing or the deploy failed. Only names of the form `lernspiele-backup-<14 digits>-<pid>.tar.gz` that are regular files count; other files are left alone. A pruning error only warns, since the deploy is already verified. The retention (`BACKUP_KEEP` in `scripts/deploy-script.mjs`) is covered by `npm test`, which runs the generated remote script against a temporary home directory.
+
 Other commands:
 - `npm run release:dry-run`: fetch sources and report their exact revisions without installing or deploying.
 - `npm run release:build`: build and validate into `.scratch/release/site/<release-id>` without touching production.
+- `npm test`: unit tests of the remote deploy script (deploy, rollback and backup pruning in a temporary home; no network).
 - Each source's `audit` command is the gate. Sources with accepted advisories (`audit-exceptions.json`) run their own `npm run audit`, which fails on anything not accepted there.
 - Set `RELEASE_AUDIT_STRICT=0` only to explicitly continue past npm audit findings. This does not remediate them; default behavior is to stop on an audit failure.
 

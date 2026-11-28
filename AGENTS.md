@@ -11,6 +11,7 @@ Landing page (`index.html`, `css/`, `js/`, `fonts/`, `img/`) and release pipelin
 - Host `aufner.org` (Netcup Plesk, chrooted, SSH alias `aufner.org`, docroot `~/lernspiele.aufner.org/`): the host bans source IPs after AI-crawler user agents, so never fetch the live site with agent fetch tools, Lighthouse or accessibility scanners; live checks only through the release script (browser user agent) or `curl -A` with a desktop browser user agent. One SSH attempt before a release; the script has no jumphost switch, so on a refused connection stop and report instead of retrying in a loop.
 - No game builds in this repository (Peter, 2026-11-22): the stale committed snapshots under `kids/` and `teens/` were removed (security scan 2026-11-21, `underscore` in an old Pascal.js copy); both paths are git-ignored, the release builds them from the source repos into `.scratch/release/`. Never commit build output here.
 - After a release record the release id, file count, route count and backup name (`~/lernspiele-backup-<release-id>.tar.gz`) in `.agents/session-handoff.md`.
+- Rollback archives: the deploy keeps the newest 3 `~/lernspiele-backup-*.tar.gz` after `sha256sum -c` passed and never deletes the current one (`scripts/deploy-script.mjs`, vps-maintenance C7, 2026-11-28); do not prune them by hand.
 
 ## Catalog
 - `release-manifest.json` is the authoritative inventory of sources, routes and redirects; the landing page `index.html` is the curated presentation, and the release fails when its links differ from the manifest. A new game needs a manifest source and route plus a landing card (and the badge count).
@@ -26,4 +27,4 @@ Landing page (`index.html`, `css/`, `js/`, `fonts/`, `img/`) and release pipelin
 - Root `*.md` files are git-ignored except `README.md`, `AGENTS.md` and `CLAUDE.md`; `.agents/session-handoff.md` is tracked.
 - `.scratch/` holds release worktrees, staging output and test evidence (ignored).
 - Git: feature branch, `git merge --no-ff` into `main`, push. Merged branches are deleted locally and on `origin` once their commits are verified in `origin/main` (Peter, 2026-11-14, D38 A).
-- `release-site.mjs` and `support-footer.mjs`: check with `node --check` and `npm run release:dry-run` (or `release:build`) before committing changes.
+- `release-site.mjs`, `deploy-script.mjs` and `support-footer.mjs`: check with `node --check`, `npm test` and `npm run release:dry-run` (or `release:build`) before committing changes.

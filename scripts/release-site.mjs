@@ -14,6 +14,7 @@ import {
 } from 'node:fs';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { deployScript } from './deploy-script.mjs';
 import { PROF_URL, SUPPORT_URL, assertSupportFooter, injectSupportFooter } from './support-footer.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -286,44 +287,6 @@ function makeReleaseInfo(releases) {
     };
 }
 
-function deployScript(releaseId) {
-    const docroot = manifest.deployment.remoteDocroot;
-    const remoteStage = `lernspiele-release-${releaseId}`;
-    const backup = `lernspiele-backup-${releaseId}.tar.gz`;
-    const routes = [...manifest.games, ...(manifest.redirects ?? [])].map((route) => route.path);
-    const rootFilesToCopy = [...rootFiles, 'release-info.json', 'checksums.sha256'];
-    return `set -euo pipefail
-HOME_DIR="$HOME"
-DOCROOT="$HOME_DIR/${docroot}"
-STAGE="$HOME_DIR/${remoteStage}"
-BACKUP="$HOME_DIR/${backup}"
-test -d "$DOCROOT"
-test ! -L "$DOCROOT"
-test -f "$HOME_DIR/.lernspiele-upload-${releaseId}.tar"
-mkdir -p "$STAGE"
-tar -xf "$HOME_DIR/.lernspiele-upload-${releaseId}.tar" -C "$STAGE"
-tar -czf "$BACKUP" -C "$HOME_DIR" "${docroot}"
-rollback() {
-  status=$?
-  trap - EXIT
-  if [ "$status" -ne 0 ]; then
-    echo "Deploy failed; restoring backup $BACKUP" >&2
-    tar -xzf "$BACKUP" -C "$HOME_DIR"
-  fi
-  exit "$status"
-}
-trap rollback EXIT
-${routes.map((route) => `rm -rf "$DOCROOT/${route}"\nmkdir -p "$(dirname "$DOCROOT/${route}")"\ncp -a "$STAGE/${route}" "$DOCROOT/${route}"`).join('\n')}
-${rootFilesToCopy.map((path) => `rm -rf "$DOCROOT/${path}"\ncp -a "$STAGE/${path}" "$DOCROOT/${path}"`).join('\n')}
-cd "$DOCROOT"
-sha256sum -c "$STAGE/checksums.sha256"
-trap - EXIT
-echo "Deploy verified. Backup: $BACKUP"
-rm -rf "$STAGE"
-rm -f "$HOME_DIR/.lernspiele-upload-${releaseId}.tar"
-`;
-}
-
 async function deploy(siteDir, releaseId) {
     const archivePath = join(scratchRoot, 'site.tar.gz');
     await run('tar', ['-cf', archivePath, '-C', siteDir, '.']);
@@ -332,7 +295,12 @@ async function deploy(siteDir, releaseId) {
     const upload = `.lernspiele-upload-${releaseId}.tar`;
     console.log(`\nDeploying ${releaseId} to ${manifest.deployment.sshHost}:~/${manifest.deployment.remoteDocroot}`);
     await run('scp', ['-o', 'BatchMode=yes', '-o', 'ConnectTimeout=20', archivePath, `${host}:${upload}`]);
-    const remoteScript = deployScript(releaseId);
+    const remoteScript = deployScript({
+        releaseId,
+        docroot: remoteDocroot,
+        routes: [...manifest.games, ...(manifest.redirects ?? [])].map((route) => route.path),
+        rootFiles,
+    });
     await new Promise((resolvePromise, rejectPromise) => {
         const ssh = spawn('ssh', ['-o', 'BatchMode=yes', '-o', 'ConnectTimeout=20', host, 'bash -s'], { stdio: ['pipe', 'inherit', 'inherit'] });
         ssh.on('error', rejectPromise);
