@@ -1,6 +1,6 @@
 # Session handoff: lernspiele.aufner.org
 
-Last updated: 2026-11-22
+Last updated: 2026-11-28
 
 ## Done
 - Existing one-command release pipeline: `npm run release` fetches latest default-branch commits into disposable worktrees, runs checks/builds, assembles and validates games, backs up, deploys, and verifies SHA-256 checksums. Dry-run: `npm run release:dry-run`; local build without deploy: `npm run release:build`.
@@ -162,4 +162,11 @@ location ^~ /teens/knots-of-alderwick/ {
 - Trajectory: Peter's "Wrap the weekly security scan up" (via Greeter). The scan's own session of 2026-11-21 hit the usage limit and changed nothing (tree was clean). Finding: npm `underscore` 1.1.7 (GHSA-qpx9-hpmf-5gmw, high) in `teens/in-memoriam-pascal/external/pascal.js/package-lock.json`, part of a stale committed snapshot, never deployed (release ships landing files plus fresh source builds; live URL 404).
 - Decision (Peter, AskUserQuestion): delete all stale committed game snapshots. Commit `9184a33`, merge `b061668`: `kids/` and `teens/` removed (670 files) and git-ignored, README and AGENTS.md rule updated. Ignored local Pascal.js leftovers deleted too; `in-memoriam-pascal` submodule untouched.
 - Verified: `npm run release:build` (`20261122083434-71507`) passes, 33 entry points, 38 HTML, all audits clean; scanner dry run on this repo 0 advisories. No release: the shipped site is unchanged. Report `~/sync/ai/security-scan/2026-11-21/lernspiele.aufner.org.md`, linked from `index.md`; `.agents/security-scan.md` removed (resolved).
+- Unchanged: Needs Peter = Plesk nginx directive for the knots CSP.
+
+## 2026-11-28 rollback archive retention (brief from code-vps-maintenance, C7)
+- Trajectory: the infrastructure inventory found 31 unpruned `~/lernspiele-backup-*.tar.gz` (744 MB, all in the nightly backup); vps-maintenance deleted 28 on Peter's go and kept 20261115182541, 20261115185359, 20261115190801. Task: make the release prune them.
+- Done: the remote deploy script moved verbatim into `scripts/deploy-script.mjs` (generated output byte-identical to before up to the new block, checked) plus `prune_backups`: after `sha256sum -c` passed it keeps the newest `BACKUP_KEEP` = 3 well-formed archives by name, never the current one, nothing when the current archive is missing; pruning errors only warn. Inputs (release id, docroot, paths) are validated before the script is generated.
+- Tests: `npm test` (`node --test`, 8 tests) runs the generated script with bash in a temporary home: verified deploy prunes to 3 and leaves old-format names, symlinks and other files alone; failed checksum rolls back and deletes nothing; current kept under clock skew; nothing deleted at 3 or fewer; refusal without the current archive; unsafe inputs rejected. `npm run release:dry-run` passes.
+- Not released (brief: the next normal release exercises it; the shipped site is unchanged). Expect that release to log "Pruned old backup lernspiele-backup-20261115182541-...", leaving 20261115185359, 20261115190801 and the new one.
 - Unchanged: Needs Peter = Plesk nginx directive for the knots CSP.

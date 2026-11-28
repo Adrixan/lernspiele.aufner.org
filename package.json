@@ -9,6 +9,7 @@
   "scripts": {
     "release": "node scripts/release-site.mjs",
     "release:build": "node scripts/release-site.mjs --no-deploy",
-    "release:dry-run": "node scripts/release-site.mjs --dry-run"
+    "release:dry-run": "node scripts/release-site.mjs --dry-run",
+    "test": "node --test test/"
   }
 }
