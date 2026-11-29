@@ -206,3 +206,15 @@ location ^~ /teens/knots-of-alderwick/ {
 - Built: trainer-engine `01a695d`, venomous-snake `f82da1b` (contains `c699008`), in-memoriam-pascal `aaa97dd`, linguafusion `0e3ada5`, knots-of-alderwick `4d25684`, sudoku-grove `7c86143`, buchstabenfaehrte/themetrail `3bfa021`. 708 files match SHA-256; 33 routes and 1 redirect return HTTP 200. Backup: `~/lernspiele-backup-20261129092829-3675658.tar.gz`; pruned 20261115190801, so the server holds 20261128233218, 20261129053043 and 20261129092829.
 - Live `snake-run.cjs`: offline reload, Tutorial, Python prints `offline ok 42`, no console errors. Two offline request failures (`venomous-snake/` and `kofi_logo-CukwY6nY.svg`, ERR_INTERNET_DISCONNECTED) although the logo is in `precache-manifest.json`; most likely the SW's own network attempts before its cache fallback. Passed to the snake session as an observation.
 - Failed attempt before it (10:27, production untouched): trainer-engine `appStoreLegacyPin.test.ts:64`, `JSON.stringify(merged)` must not contain '2468'. All earlier assertions passed (plain PIN removed, pinHash 64 hex). The retry passed on the same commit, so this is a flaky assertion: the random salted hex hash contains '2468' about 0.1 % of the time. Handed to `Code: trainer-engine` (rc code with brief) to fix in its repo.
+
+## Exit 2026-11-29 (Greeter: check all code sessions)
+- Status: done. Live is release `20261129092829-3675658`. Every source's live commit equals its `origin/main` (checked with ls-remote): trainer-engine `01a695d` (contains `09efce8`, TS 7 + Oxlint), venomous-snake `f82da1b`, in-memoriam-pascal `aaa97dd`, linguafusion `0e3ada5`, knots-of-alderwick `4d25684` (contains `2ff00cf`), sudoku-grove `7c86143`, buchstabenfaehrte/themetrail `3bfa021`. This repo is clean and pushed.
+- Security scan 2026-11-28: lernspiele.aufner.org has no findings.
+- Address sweep (Sandgasse 25/8 to Rudolfstraße 48): neither address occurs in this repo or in the live release build. Nothing to do here; a game whose imprint changes gets released through its normal release request.
+- Today: rollback archive retention (newest 3, pure bash, 10 tests, first real pruning verified on the server); Cast-Game clone dropped from the workflow; knots CSP gap accepted by Peter (mod_aclr2 diagnosis); 3 releases.
+- Open for other sessions: trainer-engine flaky test `appStoreLegacyPin.test.ts:64` (brief queued, the session did not start for lack of RAM); in-memoriam-pascal `solution-contract.test.ts` near vitest's 5 s timeout under load; venomous-snake two offline request failures (observation; the session was offline when the release id was due, the id is recorded here).
+- Needs Peter:
+  - Start `rc code trainer-engine` once RAM allows; the brief about the flaky PIN test is queued.
+  - Plesk: tick "Serve static files directly by nginx" again for lernspiele.aufner.org, if not yet done.
+  - lernmaterial.aufner.org: its `.htaccess` CSP is not delivered on GET either (mod_aclr2); that project decides.
+- Next step: none pending here; the next release request comes from a game session.
