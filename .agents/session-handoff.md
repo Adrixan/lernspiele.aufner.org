@@ -156,20 +156,20 @@ location ^~ /teens/knots-of-alderwick/ {
 - 880 -> 688 files: Pascal `f401b52` dropped its unused public copy of Pascal.js (192 vendored files under `teens/in-memoriam-pascal/external/pascal.js/`, which also held the `underscore` advisory of the security scan); the deploy removed them from the docroot.
 - Live checks (desktop UA, `.scratch/sw-live/`): `pyodide/LICENSE.txt` 200, 1828 lines, contains "Third-party notices for the Pyodide runtime"; main bundle carries the Ko-fi and prof.aufner.org URLs; `snake-lang.cjs` with de-AT and en-GB: German or English title screen, German manifest (`lang` de), lazy chunks `de-*.js` and `en-*.js` 200, EN/DE switcher visible top right (x 1183/1223, y 17, not covered), active language `aria-pressed`, EN click shows "New Game", no console errors. SW: Snake static cache 20 entries, offline reload and offline Python run (`offline ok 42`) pass; Pascal Workbox precache 51 entries, offline reload passes.
 - Note from Code: venomous-snake: its build now fails on purpose if Pyodide is not 314.0.7 until the licence texts are re-vendored; a release stopped there belongs to that session.
-- Unchanged: Needs Peter = Plesk nginx directive for the knots CSP (section above).
+- Unchanged at the time: Needs Peter = Plesk nginx directive for the knots CSP (closed 2026-11-29, gap accepted).
 
 ## 2026-11-22 security scan 2026-11-21 wrapped up
 - Trajectory: Peter's "Wrap the weekly security scan up" (via Greeter). The scan's own session of 2026-11-21 hit the usage limit and changed nothing (tree was clean). Finding: npm `underscore` 1.1.7 (GHSA-qpx9-hpmf-5gmw, high) in `teens/in-memoriam-pascal/external/pascal.js/package-lock.json`, part of a stale committed snapshot, never deployed (release ships landing files plus fresh source builds; live URL 404).
 - Decision (Peter, AskUserQuestion): delete all stale committed game snapshots. Commit `9184a33`, merge `b061668`: `kids/` and `teens/` removed (670 files) and git-ignored, README and AGENTS.md rule updated. Ignored local Pascal.js leftovers deleted too; `in-memoriam-pascal` submodule untouched.
 - Verified: `npm run release:build` (`20261122083434-71507`) passes, 33 entry points, 38 HTML, all audits clean; scanner dry run on this repo 0 advisories. No release: the shipped site is unchanged. Report `~/sync/ai/security-scan/2026-11-21/lernspiele.aufner.org.md`, linked from `index.md`; `.agents/security-scan.md` removed (resolved).
-- Unchanged: Needs Peter = Plesk nginx directive for the knots CSP.
+- Unchanged at the time: Needs Peter = Plesk nginx directive for the knots CSP (closed 2026-11-29, gap accepted).
 
 ## 2026-11-28 rollback archive retention (brief from code-vps-maintenance, C7)
 - Trajectory: the infrastructure inventory found 31 unpruned `~/lernspiele-backup-*.tar.gz` (744 MB, all in the nightly backup); vps-maintenance deleted 28 on Peter's go and kept 20261115182541, 20261115185359, 20261115190801. Task: make the release prune them.
 - Done: the remote deploy script moved verbatim into `scripts/deploy-script.mjs` (generated output byte-identical to before up to the new block, checked) plus `prune_backups`: after `sha256sum -c` passed it keeps the newest `BACKUP_KEEP` = 3 well-formed archives by name, never the current one, nothing when the current archive is missing; pruning errors only warn. Inputs (release id, docroot, paths) are validated before the script is generated.
 - Tests: `npm test` (`node --test`, 8 tests) runs the generated script with bash in a temporary home: verified deploy prunes to 3 and leaves old-format names, symlinks and other files alone; failed checksum rolls back and deletes nothing; current kept under clock skew; nothing deleted at 3 or fewer; refusal without the current archive; unsafe inputs rejected. `npm run release:dry-run` passes.
 - Not released (brief: the next normal release exercises it; the shipped site is unchanged). Expect that release to log "Pruned old backup lernspiele-backup-20261115182541-...", leaving 20261115185359, 20261115190801 and the new one.
-- Unchanged: Needs Peter = Plesk nginx directive for the knots CSP.
+- Unchanged at the time: Needs Peter = Plesk nginx directive for the knots CSP (closed 2026-11-29, gap accepted).
 
 ## 2026-11-29 knots CSP live check: directive not active
 - Peter: "Proceed with the checks for knots of alderwick and have its session display the nginx directives when done".
@@ -194,3 +194,4 @@ location ^~ /teens/knots-of-alderwick/ {
 - Proposed to the knots session: (1, recommended) Plesk "Additional headers", domain-wide `Content-Security-Policy: frame-ancestors 'none'` (no project embeds lernspiele in an iframe); (2) `AccelRedirectSet Off` in the knots `.htaccess` (unverified, risk of 500); (3) re-tick "serve static by nginx" afterwards.
 - Side finding (lernmaterial.aufner.org, not touched): its `.htaccess` CSP is not delivered on GET either.
 - Needs Peter: pick an option. Next step here: re-run the checks when the knots session says it is changed.
+- CLOSED (Peter, via the knots session, AskUserQuestion): "Accept the gap". No domain-wide header and no AccelRedirectSet; recorded in knots-of-alderwick `DECISIONS.md` (`d38f55b`). `.htaccess` and `deploy/plesk-nginx-directives.conf` stay for hosts that honour them. Peter re-ticks "Serve static files directly by nginx". The lernmaterial finding was passed to Peter; that project's session decides.
