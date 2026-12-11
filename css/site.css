@@ -97,21 +97,6 @@ body {
     -webkit-font-smoothing: antialiased;
 }
 
-/* Soft bioluminescent glow behind the hero */
-body::before {
-    content: '';
-    position: absolute;
-    inset: 0 0 auto 0;
-    height: 520px;
-    background: radial-gradient(ellipse 60% 100% at 50% 0%, rgba(74, 222, 128, 0.1), transparent 70%);
-    pointer-events: none;
-    z-index: -1;
-}
-
-:root[data-theme="light"] body::before {
-    background: radial-gradient(ellipse 60% 100% at 50% 0%, rgba(34, 197, 94, 0.12), transparent 70%);
-}
-
 a {
     color: var(--accent-text);
 }
@@ -239,29 +224,6 @@ a {
     padding: var(--space-3xl) 0 var(--space-2xl);
 }
 
-.hero__badge {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-sm);
-    padding: var(--space-xs) var(--space-md);
-    margin-bottom: var(--space-lg);
-    font-family: var(--font-mono);
-    font-size: 0.8125rem;
-    color: var(--highlight);
-    background-color: var(--highlight-soft);
-    border: 1px solid var(--border);
-    border-radius: 9999px;
-}
-
-.hero__badge::before {
-    content: '';
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background-color: var(--accent);
-    box-shadow: 0 0 10px var(--accent);
-}
-
 .hero__title {
     font-family: var(--font-heading);
     font-size: clamp(2.25rem, 6vw, 3.75rem);
@@ -292,10 +254,6 @@ a {
     font-size: 1.75rem;
     font-weight: 600;
     letter-spacing: -0.02em;
-}
-
-.games__subtitle {
-    color: var(--text-secondary);
 }
 
 .games__category {
@@ -426,17 +384,6 @@ a {
     margin-bottom: var(--space-lg);
 }
 
-.pwa__icon {
-    flex-shrink: 0;
-    width: 48px;
-    height: 48px;
-    display: grid;
-    place-items: center;
-    color: var(--accent-text);
-    background-color: var(--accent-soft);
-    border-radius: var(--radius-md);
-}
-
 .pwa__title {
     font-family: var(--font-heading);
     font-size: 1.25rem;
@@ -450,7 +397,7 @@ a {
 
 .pwa__content {
     display: grid;
-    gap: var(--space-md);
+    gap: var(--space-lg);
 }
 
 @media (min-width: 768px) {
@@ -460,14 +407,13 @@ a {
 
     .pwa__content {
         grid-template-columns: repeat(2, 1fr);
+        gap: var(--space-xl);
     }
 }
 
+/* Flat columns inside the one install panel (no card inside a card). */
 .pwa-instructions {
-    padding: var(--space-lg);
-    background-color: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
+    padding: 0;
 }
 
 .pwa-instructions__title {
@@ -478,12 +424,6 @@ a {
     font-family: var(--font-heading);
     font-size: 1rem;
     font-weight: 600;
-}
-
-.pwa-instructions__title svg {
-    width: 22px;
-    height: 22px;
-    color: var(--accent-text);
 }
 
 .pwa-instructions__list {
