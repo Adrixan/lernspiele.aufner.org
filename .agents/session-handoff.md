@@ -232,3 +232,7 @@ location ^~ /teens/knots-of-alderwick/ {
 - Portal: merged `fix/ui-smells-2026-12-11` (72dded3: badge, glow, nested install panel, decorative icons, heading emoji, marketing copy) as `f9844fb`; `npm test` 10/10, `node --check` on the scripts; pushed; fix branch deleted. Teens game-card emoji stay open for Peter (audit report `~/code/ui-smells-alle-bestehenden-uis-gege/reports/lernspiele.aufner.org.md`).
 - Built: trainer-engine `820150d`, venomous-snake `1d16c5b`, in-memoriam-pascal `be9b04f`, linguafusion `453e132`, knots-of-alderwick `5bddafb`, sudoku-grove `f0c0787`, buchstabenfaehrte/themetrail `c565b43` (each the merge of its ui-smells branch).
 - 708 files match SHA-256; 33 game URLs and 1 redirect return HTTP 200. Backup `~/lernspiele-backup-20261212042307-2610624.tar.gz`; pruned 20261129053043, so the server holds 20261129092829, 20261129102545 and 20261212042307-2610624. The deploy reports 1 legacy/extraneous file in the docroot (not investigated).
+
+## 2026-12-12: stale root favicon removed
+- After release 20261212042307-2610624 the docroot held one file outside the release: `./favicon.ico` (1150 bytes, Feb 2026, referenced by no page; the landing page uses `favicon.svg`). Deleted on Peter's order; docroot now 708 files = release. Not contained in `~/lernspiele-backup-20261212042307-2610624.tar.gz`.
+- `teens/venomous-snake/index.html` and `teens/cast-game/index.html` declare no icon, so browsers now get 404 for `/favicon.ico` there; venomous-snake could add its own icon link in its repo.
