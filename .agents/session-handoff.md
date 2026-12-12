@@ -241,3 +241,7 @@ location ^~ /teens/knots-of-alderwick/ {
 - `index.html`: the 25 `game-card__icon` emoji tiles of the teens cards removed (commit 069df87); the 8 kids cards keep their pictograms (R6 exception). No CSS became unused (`.game-card__icon` still styles the kids cards).
 - Checks: `npm test` 10/10, `node --check scripts/*.mjs`; Playwright 390x844 and 1280x800, dark and light: kids 8 icons, teens 25 cards with 0 icons, title first, no page errors (`~/code/ui-smells-alle-bestehenden-uis-gege/.scratch/design/lernspiele.aufner.org/`).
 - NOT released: the coordinator runs `npm run release` once after the game changes (trainer-engine design items merged as 2f76c1b).
+
+## 2026-12-12 production release `20261212073156-2853337` (design round, release agent round 2, Peter's go "Proceed with release of all ui changes for all projects")
+- Portal main `1e6f73d` (teens icon tiles removed). Built: trainer-engine `1c15194` (contrast merge, contains `2f76c1b`), venomous-snake `8c52908`, in-memoriam-pascal `7f4c83d`, linguafusion `92d661f`, knots-of-alderwick `87d01f0`, sudoku-grove `5cf304b`, buchstabenfaehrte/themetrail `645ee70`. `npm run release:dry-run` first, then `npm run release` (one SSH check, no retry needed).
+- 704 files match SHA-256 (708 before); 33 game URLs and 1 redirect return HTTP 200; 0 legacy/extraneous files in the docroot. Backup `~/lernspiele-backup-20261212073156-2853337.tar.gz`; pruned 20261129092829, so the server holds 20261129102545, 20261212042307-2610624 and 20261212073156-2853337.
