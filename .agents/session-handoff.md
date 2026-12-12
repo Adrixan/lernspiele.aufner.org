@@ -236,3 +236,8 @@ location ^~ /teens/knots-of-alderwick/ {
 ## 2026-12-12: stale root favicon removed
 - After release 20261212042307-2610624 the docroot held one file outside the release: `./favicon.ico` (1150 bytes, Feb 2026, referenced by no page; the landing page uses `favicon.svg`). Deleted on Peter's order; docroot now 708 files = release. Not contained in `~/lernspiele-backup-20261212042307-2610624.tar.gz`.
 - `teens/venomous-snake/index.html` and `teens/cast-game/index.html` declare no icon, so browsers now get 404 for `/favicon.ico` there; venomous-snake could add its own icon link in its repo.
+
+## 2026-12-12: teens card icon tiles removed (design agent D2, Peter's decision in `~/code/ui-smells-alle-bestehenden-uis-gege/docs/design-decisions.md`)
+- `index.html`: the 25 `game-card__icon` emoji tiles of the teens cards removed (commit 069df87); the 8 kids cards keep their pictograms (R6 exception). No CSS became unused (`.game-card__icon` still styles the kids cards).
+- Checks: `npm test` 10/10, `node --check scripts/*.mjs`; Playwright 390x844 and 1280x800, dark and light: kids 8 icons, teens 25 cards with 0 icons, title first, no page errors (`~/code/ui-smells-alle-bestehenden-uis-gege/.scratch/design/lernspiele.aufner.org/`).
+- NOT released: the coordinator runs `npm run release` once after the game changes (trainer-engine design items merged as 2f76c1b).
