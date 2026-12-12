@@ -227,3 +227,8 @@ location ^~ /teens/knots-of-alderwick/ {
 ## Exit 2026-11-29 (Peter: "done")
 - Done and pushed; live is `20261129102545-3817000`, which matches every source's main. A GET check after Peter's "done" returns 200 with the right MIME types for sudoku, its `sw.js` and kids/deutsch.
 - Needs Peter: nothing in this repo. The lernmaterial CSP gap belongs to that project; the Plesk re-tick of "Serve static files directly by nginx" is taken as done with Peter's "done", but not verifiable from outside (mod_aclr2 serves static files through nginx either way).
+
+## 2026-12-12 production release `20261212042307-2610624` (ui-smells fixes of the portal and all games, release agent R4, Peter: "Proceed with release of all ui changes for all projects")
+- Portal: merged `fix/ui-smells-2026-12-11` (72dded3: badge, glow, nested install panel, decorative icons, heading emoji, marketing copy) as `f9844fb`; `npm test` 10/10, `node --check` on the scripts; pushed; fix branch deleted. Teens game-card emoji stay open for Peter (audit report `~/code/ui-smells-alle-bestehenden-uis-gege/reports/lernspiele.aufner.org.md`).
+- Built: trainer-engine `820150d`, venomous-snake `1d16c5b`, in-memoriam-pascal `be9b04f`, linguafusion `453e132`, knots-of-alderwick `5bddafb`, sudoku-grove `f0c0787`, buchstabenfaehrte/themetrail `c565b43` (each the merge of its ui-smells branch).
+- 708 files match SHA-256; 33 game URLs and 1 redirect return HTTP 200. Backup `~/lernspiele-backup-20261212042307-2610624.tar.gz`; pruned 20261129053043, so the server holds 20261129092829, 20261129102545 and 20261212042307-2610624. The deploy reports 1 legacy/extraneous file in the docroot (not investigated).
