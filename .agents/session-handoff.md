@@ -1,6 +1,6 @@
 # Session handoff: lernspiele.aufner.org
 
-Last updated: 2026-11-29
+Last updated: 2026-12-14
 
 ## Done
 - Existing one-command release pipeline: `npm run release` fetches latest default-branch commits into disposable worktrees, runs checks/builds, assembles and validates games, backs up, deploys, and verifies SHA-256 checksums. Dry-run: `npm run release:dry-run`; local build without deploy: `npm run release:build`.
@@ -255,3 +255,7 @@ location ^~ /teens/knots-of-alderwick/ {
 - Venomous Snake `fa70d49`: the PWA manifest icon is the favicon snake (`icons/icon.svg` any, `icons/icon-maskable.svg` maskable inside the 40 % safe zone, PNG 192/512 of both, `apple-touch-icon.png` 180). Portal source unchanged at `49567b6`; the other sources as in `20261212104557-3097343`. No parallel release was running (checked with `pgrep`); repo clean and level with `origin/main`.
 - `npm run release:dry-run`, then `npm run release` (SSH ok first try): 712 files match SHA-256 (705 plus 7 icon files); 0 legacy/extraneous files; 33 game URLs and 1 redirect HTTP 200. Backup `~/lernspiele-backup-20261212142418-3180493.tar.gz`; pruned 20261212042307-2610624, so the server holds 20261212073156-2853337, 20261212104557-3097343 and 20261212142418-3180493.
 - Live check (Playwright Chromium request context, desktop Chrome User-Agent): `manifest.json` 200 `application/json`, all six manifest icons and `apple-touch-icon.png` 200 with the declared type.
+
+## 2026-12-14 production release `20261214060113-314319` (Handduett added, Peter: "create a digital game adaption to publish on lernspiele.aufner.org and as android games")
+- New source `handduett` (private `Adrixan/handduett`, built from main `3d380d8`), route `kids/handduett`, kids card (badge 8 to 9). Two-hand game with 8 modes over the "Beidhändig üben" worksheet generators (beidhaendig-ueben `e51224f`, lernmaterial.aufner.org); same Serie, Blatt and Stufe give the same tasks as the printed sheet. Portal main `6992cae`; other sources unchanged since `20261212142418-3180493`.
+- `release:dry-run`, `release:build` (first attempt: trainer-engine `curriculum.test.mjs` hit its 5 s timeout while an Android emulator loaded the machine, load 14; the retry passed), local check of the assembled site (card, count 9, game starts, no console errors), one SSH check (ok), then `npm run release`: 34 entry points; 732 files match SHA-256; 0 legacy/extraneous files; 34 game URLs and 1 redirect HTTP 200. Backup `~/lernspiele-backup-20261214060113-314319.tar.gz`; pruned 20261212073156-2853337, so the server holds 20261212104557-3097343, 20261212142418-3180493 and 20261214060113-314319.
