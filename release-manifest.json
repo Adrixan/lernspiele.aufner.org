@@ -90,6 +90,19 @@
       "build": ["npm", "run", "build"],
       "output": "dist"
     },
+    "handduett": {
+      "path": "../handduett",
+      "repository": "Adrixan/handduett",
+      "packageManager": "npm",
+      "install": ["npm", "ci"],
+      "audit": ["npm", "audit", "--audit-level=low"],
+      "checks": [
+        ["npm", "run", "typecheck"],
+        ["npm", "test"]
+      ],
+      "build": ["npm", "run", "build"],
+      "output": "dist"
+    },
     "buchstabenfaehrte": {
       "path": "../buchstabenfaehrte",
       "repository": "Adrixan/buchstabenfaehrte",
@@ -123,6 +136,7 @@
     { "path": "kids/musik", "source": "trainer-engine" },
     { "path": "kids/sachunterricht", "source": "trainer-engine" },
     { "path": "kids/technik", "source": "trainer-engine" },
+    { "path": "kids/handduett", "source": "handduett" },
     { "path": "teens/biologie", "source": "trainer-engine" },
     { "path": "teens/bko", "source": "trainer-engine" },
     { "path": "teens/chemie", "source": "trainer-engine" },
