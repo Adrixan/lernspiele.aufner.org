@@ -3,6 +3,7 @@
 Last updated: 2026-12-14
 
 ## Done
+- 2026-12-14: Handduett (kids/handduett) also submitted to Google Play as a separate app (EUR 2.99); details in `~/code/handduett-android/.agents/session-handoff.md`.
 - Existing one-command release pipeline: `npm run release` fetches latest default-branch commits into disposable worktrees, runs checks/builds, assembles and validates games, backs up, deploys, and verifies SHA-256 checksums. Dry-run: `npm run release:dry-run`; local build without deploy: `npm run release:build`.
 - Published and deployed self-hosted font fixes for In Memoriam Pascal and LinguaFusion. Their independent styles are retained. LinguaFusion's PWA base, icon, scope, and start URL are relative for its `/teens/linguafusion/` path.
 - Full production release `20261020210602-1568379` completed. Verified checksum list remotely; all 27 live game routes return HTTP 200 and HTML responses contain no Google Fonts references.
