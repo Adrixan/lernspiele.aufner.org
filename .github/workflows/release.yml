@@ -19,15 +19,15 @@ jobs:
     environment: production
     steps:
       - name: Checkout site repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
 
       - name: Set up pnpm
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         with:
           version: 10.30.3
 
@@ -42,7 +42,8 @@ jobs:
           fi
           export GIT_CONFIG_COUNT=1
           export GIT_CONFIG_KEY_0=http.https://github.com/.extraheader
-          export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$SOURCE_TOKEN" | base64 -w0)"
+          auth_header="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$SOURCE_TOKEN" | base64 -w0)"
+          export GIT_CONFIG_VALUE_0="$auth_header"
           git clone --no-checkout https://github.com/Adrixan/trainer-engine.git ../trainer-engine
           git clone --no-checkout https://github.com/Adrixan/venomous-snake.git ../venomous-snake
           git clone --no-checkout https://github.com/Adrixan/in-memoriam-pascal.git ../in-memoriam-pascal
