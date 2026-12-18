@@ -168,7 +168,7 @@ a {
 .header__title {
     font-family: var(--font-heading);
     font-size: 1.25rem;
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: -0.02em;
 }
 
@@ -227,7 +227,7 @@ a {
 .hero__title {
     font-family: var(--font-heading);
     font-size: clamp(2.25rem, 6vw, 3.75rem);
-    font-weight: 700;
+    font-weight: 600;
     line-height: 1.1;
     letter-spacing: -0.03em;
     margin-bottom: var(--space-md);
@@ -275,7 +275,7 @@ a {
     color: var(--highlight);
     background-color: var(--highlight-soft);
     border: 1px solid var(--border);
-    border-radius: 9999px;
+    border-radius: var(--radius-sm);
 }
 
 .games__grid {
