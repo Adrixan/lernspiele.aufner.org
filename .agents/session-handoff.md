@@ -2,6 +2,9 @@
 
 Last updated: 2026-12-14
 
+## 2026-12-18 release workflow actions upgraded (Peter approved the majors, decision sweep)
+- .github/workflows/release.yml: actions/checkout v7.0.1 (3d3c42e), actions/setup-node v7.2.0 (8fccf15), pnpm/action-setup v6.1.1 (73e4699), SHA-pinned with version comments; SC2155 fix in the source-checkout step. actionlint 1.7.12 clean. Verified by a temporary push-triggered smoke workflow on branch tmp/actions-smoke (run 50334000468: Node 22.24.0, pnpm 10.30.3), branch deleted afterwards. Merged 444f7b1. Note: pnpm/action-setup's README points to the successor pnpm/setup; a later switch is optional.
+
 ## Done
 - 2026-12-14: Handduett (kids/handduett) also submitted to Google Play as a separate app (EUR 2.99); details in `~/code/handduett-android/.agents/session-handoff.md`.
 - 2026-12-14, session end (lernspiele-aufner-org-44, stopped by the Greeter): Handduett live on the portal (release 20261214060113-314319), in Play review, play-publisher service account covers it (E2 done). Intent: web game plus paid Android app from the "Beidhändig üben" worksheets. Open: none for Peter. Next (any session): once Google approves Handduett, add its Play link to code-alongsi.de/apps and llms.txt, move it from IN_REVIEW in that repo's tests, `npm run deploy` (entry in code-alongsi.de handoff); tick "Live on Play" in the first-release checklist. Skill play-first-release fixed for the December Play Console UI (dotfiles b2704d4).
