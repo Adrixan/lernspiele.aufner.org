@@ -289,6 +289,9 @@ function makeReleaseInfo(releases) {
 
 async function deploy(siteDir, releaseId) {
     const archivePath = join(scratchRoot, 'site.tar.gz');
+    // Files staged under a strict umask (077) or copied from such checkouts arrive as 0600 and the web server answers 403
+    // (css/site.css and teens/venomous-snake, 2026-12-18): publish world-readable files and directories, never writable.
+    await run('chmod', ['-R', 'u+rwX,go+rX,go-w', siteDir]);
     await run('tar', ['-cf', archivePath, '-C', siteDir, '.']);
     const host = manifest.deployment.sshHost;
     const remoteDocroot = manifest.deployment.remoteDocroot;
