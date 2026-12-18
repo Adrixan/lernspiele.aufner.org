@@ -1,6 +1,9 @@
 # Session handoff: lernspiele.aufner.org
 
-Last updated: 2026-12-14
+Last updated: 2026-12-18
+
+## 2026-12-18 release 20261218171241-1161183 (trainer-engine kids reward emoji, Peter's option B)
+- Built trainer-engine main@b64f2b5 (kids apps show the reward emoji again, teens keep line icons; includes the unslop pass 4800e17). 732 files SHA-256 match, 34 game URLs plus 1 redirect HTTP 200, backup `~/lernspiele-backup-20261218171241-1161183.tar.gz`, 0 extraneous files.
 
 ## 2026-12-18 release workflow actions upgraded (Peter approved the majors, decision sweep)
 - .github/workflows/release.yml: actions/checkout v7.0.1 (3d3c42e), actions/setup-node v7.2.0 (8fccf15), pnpm/action-setup v6.1.1 (73e4699), SHA-pinned with version comments; SC2155 fix in the source-checkout step. actionlint 1.7.12 clean. Verified by a temporary push-triggered smoke workflow on branch tmp/actions-smoke (run 50334000468: Node 22.24.0, pnpm 10.30.3), branch deleted afterwards. Merged 444f7b1. Note: pnpm/action-setup's README points to the successor pnpm/setup; a later switch is optional.
